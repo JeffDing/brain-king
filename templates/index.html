@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脑力王 - 车牌数字运算求解</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">脑力王</h1>
+        <p class="subtitle">车牌数字运算求解</p>
+
+        <div class="card">
+            <!-- 车牌照片上传 -->
+            <div class="section">
+                <label class="label">上传车牌照片</label>
+                <div class="upload-area">
+                    <input type="file" id="fileInput" accept=".jpg,.jpeg,.png">
+                    <button id="uploadBtn" class="btn btn-secondary" onclick="uploadPhoto()">识别车牌</button>
+                </div>
+            </div>
+
+            <!-- 车牌号手动输入 -->
+            <div class="section">
+                <label class="label" for="plateInput">车牌号</label>
+                <input type="text" id="plateInput" placeholder="手动输入车牌号，如：京A12345" class="input">
+            </div>
+
+            <!-- 车牌数字显示（复用文本框） -->
+            <div class="section">
+                <label class="label" for="digitsDisplay">车牌数字</label>
+                <input type="text" id="digitsDisplay" readonly placeholder="自动提取的数字" class="input input-readonly">
+            </div>
+
+            <!-- 目标数字输入 -->
+            <div class="section">
+                <label class="label" for="targetInput">目标数字</label>
+                <input type="number" id="targetInput" placeholder="输入目标数字" class="input">
+            </div>
+
+            <!-- 求解按钮 -->
+            <div class="section section-center">
+                <button id="solveBtn" class="btn btn-primary" onclick="solve()">求解</button>
+            </div>
+
+            <!-- 结果展示 -->
+            <div id="resultArea" class="result-area" style="display: none;">
+                <div id="resultContent"></div>
+            </div>
+
+            <!-- 错误提示 -->
+            <div id="errorArea" class="error-area" style="display: none;">
+                <div id="errorContent"></div>
+            </div>
+
+            <!-- 加载指示器 -->
+            <div id="loadingArea" class="loading-area" style="display: none;">
+                <div class="spinner"></div>
+                <span>处理中...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
